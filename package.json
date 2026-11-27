@@ -1,0 +1,50 @@
+{
+  "name": "maison-beauty",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cosmetics ecommerce storefront + admin with direct-UPI manual verification (India, INR paise).",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d db",
+    "db:embedded": "tsx scripts/embedded-db.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:health": "tsx scripts/db-health.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/reset-dev-db.ts",
+    "owner:create": "tsx scripts/create-owner.ts",
+    "admin:invite": "tsx scripts/create-admin-invite.ts",
+    "media:migrate": "tsx scripts/migrate-media.ts",
+    "db:backup": "tsx scripts/backup-db.ts",
+    "db:restore": "tsx scripts/restore-db.ts",
+    "jobs:run": "tsx scripts/run-jobs.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "embedded-postgres": "^18.0.0-beta.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "5.1.0"
+  }
+}
